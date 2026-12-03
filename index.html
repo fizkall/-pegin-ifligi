@@ -24,7 +24,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#1f2a1d;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 html.pixel #gl{image-rendering:pixelated;image-rendering:crisp-edges}
-html.pixel body,html.pixel button,html.pixel input,html.pixel select,html.pixel textarea,html.pixel .btn,html.pixel .ph h2,html.pixel #clock .t,html.pixel #tl .f,html.pixel h1,html.pixel .story,html.pixel .fl,html.pixel #locB,html.pixel #prompt,html.pixel #toast,html.pixel .sec,html.pixel .wall b,html.pixel .ptop h3,html.pixel #boot b,html.pixel #boot span{font-family:'Pixelify Sans','Courier New',monospace!important;font-style:normal!important}
+html.pixel h1,html.pixel .ph h2,html.pixel #locB,html.pixel #boot b,html.pixel .ptop h3{font-family:'Pixelify Sans','Courier New',monospace!important;font-style:normal!important}
 html.pixel .card,html.pixel .btn,html.pixel .slot,html.pixel .in,html.pixel .row img,html.pixel .cell,html.pixel .gstep,html.pixel .tabs button,html.pixel .seg button,html.pixel .say,html.pixel .bb,html.pixel .chat,html.pixel .fr,html.pixel .gbtn,html.pixel #toast,html.pixel #prompt,html.pixel .fl.bub,html.pixel .mapwrap,html.pixel .app i,html.pixel .wall,html.pixel #phoneBtn,html.pixel .ph button{border-radius:4px!important}
 html.pixel .card{box-shadow:4px 4px 0 rgba(30,20,10,.35)!important;border:2px solid #3b2418!important}
 html.pixel .btn{box-shadow:0 3px 0 rgba(0,0,0,.28)}html.pixel .btn:active{transform:translateY(2px);box-shadow:none}
@@ -137,8 +137,6 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .aerr{color:#b3261e;font-weight:800;font-size:13px;margin:6px 0}
 .or{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px;font-weight:800;margin:10px 0}.or::before,.or::after{content:'';flex:1;border-top:1px dashed var(--line)}
 #mini{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(150px + env(safe-area-inset-top));width:118px;height:118px;border-radius:50%;border:4px solid var(--linen);box-shadow:var(--sh);z-index:5;cursor:pointer;background:#6f9e40}
-@media (min-height:521px){body.touch #energy{top:282px}}
-@media (min-height:521px){body.touch #hpbar{top:282px}}
 #panel .card.wide{width:min(940px,calc(100vw - 20px))}
 .mapwrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#2c6676}
 .mapwrap canvas{display:block;width:100%;height:auto;touch-action:none}
@@ -191,7 +189,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #act{position:fixed;right:20px;bottom:calc(var(--s) + 76px);width:88px;height:88px;border-radius:50%;background:var(--terra);color:#fff;font:900 13px Nunito;border:3px solid var(--linen);z-index:7;display:none;box-shadow:var(--sh);line-height:1.1;padding:6px;touch-action:none}
 body.touch #joy,body.touch #act{display:block}
 body.touch #prompt{display:none}
-body.touch #energy{bottom:auto;top:150px;height:110px}body.touch #hpbar{bottom:auto;top:150px;height:110px}
+body.touch #energy{bottom:auto;top:calc(286px + env(safe-area-inset-top));height:110px}body.touch #hpbar{bottom:auto;top:calc(286px + env(safe-area-inset-top));height:110px;right:50px}
 @media (max-width:640px){
  #tl,#clock{padding:13px 10px 8px;min-width:0}
  #tl .f{font-size:15px}#clock .t{font-size:24px}
@@ -623,7 +621,7 @@ const slotName=k=>TOOLS[k]?TOOLS[k].n:k.startsWith('s:')?CROPS[k.slice(2)].n+' t
 /* PİKSEL ART: sahne düşük çözünürlükte çizilip keskin piksellerle büyütülür */
 let PIXEL=1;try{PIXEL=localStorage.getItem('ipekPixel')==='0'?0:1}catch(e){}
 if(PIXEL)document.documentElement.classList.add('pixel');
-const pxSize=()=>clamp(Math.round(innerHeight/400*2)/2,1.5,3);
+const pxSize=()=>Math.max(1/(devicePixelRatio||1),innerHeight/680);
 const renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:!PIXEL});
 let QH=1;try{QH=localStorage.getItem('ipekQ')==='0'?0:1}catch(e){}
 if(!PIXEL)renderer.setPixelRatio(QH?Math.min(devicePixelRatio,isTouch?1.5:2):1);
